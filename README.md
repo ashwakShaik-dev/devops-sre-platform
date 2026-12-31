@@ -91,7 +91,7 @@ Kubernetes Cluster
 
 ## Related Repository
 
-**GitOps Repository:** [devops-sre-gitops](YOUR_GITOPS_REPOSITORY_URL)
+**GitOps Repository:** [devops-sre-gitops](https://github.com/ashwakShaik-dev/devops-sre-gitops)
 
 Contains declarative Kubernetes manifests, Helm configurations and Argo CD application definitions used to manage deployments.
 
