@@ -1,0 +1,2 @@
+# Local Alertmanager configuration containing personal email
+alertmanager-gmail-local.yaml

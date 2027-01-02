@@ -1,0 +1,38 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: flask-app-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: flask-app
+      rules:
+        - alert: ApplicationAvailabilityBelowSLO
+          expr: |
+            (
+              sum(rate(http_requests_total{status=~"2..|3.."}[5m]))
+              /
+              sum(rate(http_requests_total{status=~"2..|3..|5.."}[5m]))
+            ) * 100 < 99
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: Application availability is below 99%
+            description: Application availability has remained below the 99% SLO for 2 minutes.
+
+        - alert: ApplicationLatencyBelowSLO
+          expr: |
+            (
+              sum(rate(http_request_duration_seconds_bucket{le="0.5"}[5m]))
+              /
+              sum(rate(http_request_duration_seconds_bucket{le="+Inf"}[5m]))
+            ) * 100 < 95
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: Application latency SLI is below 95%
+            description: Fewer than 95% of application requests are completing within 500ms.
